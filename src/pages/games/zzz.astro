@@ -1,0 +1,5 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';import PageHeading from '../../components/PageHeading.astro';import ThemedImage from '../../components/ThemedImage.astro';import DownloadCallout from '../../components/DownloadCallout.astro';import tasks from '../../assets/remielle-tasks.png';
+---
+<SiteLayout title="绝区零"><div class="container"><PageHeading eyebrow="当前支持" title="新艾利都的日常，安排妥当。" description="日常自动化、米游社档案和蕾米埃尔，在同一个窗口。"/><section class="content-section"><figure class="plain-screenshot"><ThemedImage light={tasks} alt="绝区零任务设置界面"/></figure><div class="requirements"><div><h3>日常与任务</h3><p>启用所需功能，调整执行顺序。支持现有日常、每周及战斗辅助模块。</p></div><div><h3>游戏档案</h3><p>扫码连接米游社，查看便笺、代理人、邦布和接口可见的调频记录。</p></div><div><h3>运行环境</h3><p>Windows 10 / 11 x64。以 1920 × 1080 标准坐标识别，支持常规 16:9 窗口缩放。</p></div></div><p class="source-note">游戏版本与运行环境会影响实际效果。<a href="/docs/automation/">查看配置要求</a> · <a href="/legal/">使用声明</a></p></section></div><DownloadCallout/></SiteLayout>
+

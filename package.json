@@ -1,0 +1,47 @@
+{
+  "name": "remielleassistant-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.13.0"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "check": "astro check",
+    "test": "node --test tests/*.test.mjs",
+    "sync:release": "node scripts/sync-release.mjs",
+    "verify:site": "node scripts/verify-site.mjs",
+    "export:previews": "node scripts/export-previews.mjs ../HTML-Preview",
+    "ops:start": "node --env-file-if-exists=ops/.env ops/server/main.mjs",
+    "ops:manage": "node --env-file-if-exists=ops/.env ops/server/manage.mjs",
+    "test:ops": "node --test --test-concurrency=1 tests/ops-*.test.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.14",
+    "@astrojs/react": "7.1.9",
+    "@astrojs/starlight": "0.43.2",
+    "@astrojs/markdown-remark": "^7.3.0",
+    "@astrojs/sitemap": "latest",
+    "@tailwindcss/vite": "^4.3.0",
+    "tailwindcss": "^4.3.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "lucide-react": "latest",
+    "fastify": "5.12.8",
+    "@fastify/cookie": "11.1.5",
+    "@fastify/helmet": "13.2.1",
+    "ipaddr.js": "2.5.0",
+    "svg-captcha": "1.4.0",
+    "maxmind": "5.1.1",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "latest",
+    "typescript": "latest",
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}

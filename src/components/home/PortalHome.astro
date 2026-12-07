@@ -1,0 +1,84 @@
+---
+import {Image} from 'astro:assets';
+import type {ImageMetadata} from 'astro';
+import ThemedImage from '../ThemedImage.astro';
+import CapabilityGrid from './CapabilityGrid.astro';
+import HomeEssentials from './HomeEssentials.astro';
+import tasks from '../../assets/remielle-tasks.png';
+import chat from '../../assets/remielle-chat-redesign-light.png';
+import chatDark from '../../assets/remielle-chat-redesign-dark.png';
+import schedule from '../../assets/remielle-schedule-light.png';
+import pet from '../../assets/remielle-pet-chat-light.png';
+import petDark from '../../assets/remielle-pet-chat-dark.png';
+import icon from '../../assets/app-icon.png';
+import release from '../../data/release.json';
+const installer=release.assets.find(asset=>asset.kind==='installer')!;
+const views:{id:string;label:string;alt:string;light:ImageMetadata;dark?:ImageMetadata}[]=[
+  {id:'tasks',label:'任务与运行',alt:'任务设置与运行控制原生界面',light:tasks},
+  {id:'chat',label:'AI 对话',alt:'原生 AI 对话与可点选讲解图',light:chat,dark:chatDark},
+  {id:'schedule',label:'定时计划',alt:'定时计划原生界面',light:schedule}
+];
+---
+<div class="home-layout portal-layout">
+  <section class="portal-hero" data-portal-hero>
+    <div class="container portal-hero-grid">
+      <div class="portal-hero-copy">
+        <a class="release-note" href="/changelog/"><span>v{release.version}</span>原生对话，和日常连在一起</a>
+        <h1 data-enter>把日常交给我，<br/><em>留些时间给<br class="portal-title-break"/>喜欢的事。</em></h1>
+        <p data-enter>面向绝区零玩家的开源 AI 游戏助手。<br/>自然对话、日常任务、定时计划与桌面陪伴。</p>
+        <div class="portal-actions" data-enter><a class="button primary" href={installer.url}>下载 Windows 版</a><a class="button" href="/docs/getting-started/">使用教程</a></div>
+        <div class="portal-facts"><span>Windows 10 / 11</span><span>GPL-3.0</span><a href="#capabilities">查看全部功能</a></div>
+      </div>
+      <div class="portal-hero-screen" data-portal-gallery data-enter>
+        <div class="portal-preview-controls" role="group" aria-label="查看产品界面">
+          {views.map((view,index)=><button type="button" data-portal-view={view.id} aria-pressed={index===0} aria-controls={'preview-'+view.id}>{view.label}</button>)}
+        </div>
+        <div class="portal-preview-viewport" data-portal-surface>
+          {views.map((view,index)=><figure class="portal-preview-panel product-photo" id={'preview-'+view.id} data-portal-panel={view.id} hidden={index!==0}>
+            <ThemedImage light={view.light} dark={view.dark} alt={view.alt} eager={index===0} width={1500}/>
+            <button type="button" class="photo-expand" data-expand>放大界面</button>
+          </figure>)}
+        </div>
+        <div class="portal-preview-caption"><p data-portal-caption aria-live="polite">任务与运行</p><span>软件界面预览</span></div>
+      </div>
+    </div>
+    <div class="container portal-shortcuts">
+      <a href="#native-ai"><strong>AI 伙伴</strong><span>对话 · 联网 · 工具</span></a>
+      <a href="#capabilities"><strong>日常自动化</strong><span>任务 · 计划 · 多账号</span></a>
+      <a href="/docs/account/"><strong>游戏档案</strong><span>便笺 · 角色 · 调频</span></a>
+      <a href="#companion"><strong>桌面陪伴</strong><span>桌宠 · 小窗 · 托盘</span></a>
+    </div>
+  </section>
+  <section class="home-section" id="capabilities">
+    <div class="container">
+      <div class="dense-heading" data-reveal><div><p class="section-label">功能一览</p><h2>常用的事，都在手边。</h2></div><a class="text-link" href="/features/">产品功能</a></div>
+      <CapabilityGrid/>
+    </div>
+  </section>
+  <section class="home-section portal-product-story" id="native-ai">
+    <div class="container portal-product-grid">
+      <figure class="product-photo" data-reveal><ThemedImage light={chat} dark={chatDark} alt="原生 AI 对话与可点选讲解图" width={1500}/><button type="button" class="photo-expand" data-expand>放大界面</button></figure>
+      <div data-reveal>
+        <p class="section-label">原生 AI 伙伴</p><h2>聊得来，<br/>也帮得上。</h2>
+        <p>聊游戏，查资料，查看当前账号的任务与档案。操作按你的授权执行，回答可以展开实际查阅的来源。</p>
+        <ul class="fact-list"><li><strong>流式对话</strong><span>保留历史，主窗口与小窗同步。</span></li><li><strong>真实账号感知</strong><span>区分接口快照、本地记录和未知。</span></li><li><strong>任务工具</strong><span>自动同意默认关闭，结果如实反馈。</span></li></ul>
+        <a class="text-link" href="/docs/ai/">AI 使用指南</a>
+      </div>
+    </div>
+  </section>
+  <section class="home-section" id="companion">
+    <div class="container portal-pair">
+      <article data-reveal>
+        <div class="pair-heading"><p class="section-label">定时计划</p><h2>按自己的节奏来。</h2><p>按天、按周或一次运行，忙碌时排队。<br/>电脑和小助手需保持开启。</p></div>
+        <figure class="product-photo"><ThemedImage light={schedule} alt="定时计划原生界面" width={1100}/><button type="button" class="photo-expand" data-expand>放大界面</button></figure>
+      </article>
+      <article data-reveal>
+        <div class="pair-heading"><p class="section-label">桌面陪伴</p><h2>收起窗口，还能聊。</h2><p>独立对话小窗，桌宠和托盘。<br/>共享当前账号、会话与模型设置。</p></div>
+        <figure class="portal-pet-photo product-photo"><ThemedImage light={pet} dark={petDark} alt="桌宠独立对话小窗" width={650}/><Image src={icon} width={120} height={120} format="webp" alt="" class="portal-pet-icon"/></figure>
+      </article>
+    </div>
+  </section>
+  <section class="roadmap-strip"><div class="container"><div><span>开发源码候选</span><h3>生成式 UI 与长期记忆</h3><p>尚未进入 {release.version} 安装包。</p></div><div><span>当前支持</span><h3>绝区零</h3><p>其他游戏适配仍在规划。</p></div><a class="text-link" href="/roadmap/">查看开发进展</a></div></section>
+  <HomeEssentials/>
+</div>
+

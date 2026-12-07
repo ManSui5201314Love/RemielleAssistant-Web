@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { light:ImageMetadata; dark?:ImageMetadata; alt:string; width?:number; eager?:boolean; class?:string; }
+const { light,dark,alt,width=1280,eager=false,class:className='' }=Astro.props;
+---
+<span class:list={['themed-image',className]}>
+  <Image class={dark?'theme-light':''} src={light} alt={alt} width={width} format="webp" loading={eager?'eager':'lazy'} decoding="async" />
+  {dark && <Image class="theme-dark" src={dark} alt={alt} width={width} format="webp" loading={eager?'eager':'lazy'} decoding="async" />}
+</span>
+

@@ -1,0 +1,3 @@
+:root { --sl-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; --sl-color-accent-low: #30253f; --sl-color-accent: #a890d4; --sl-color-accent-high: #e5d9fa; }
+:root[data-theme='light'] { --sl-color-accent-low: #eee6fa; --sl-color-accent: #7052a3; --sl-color-accent-high: #493365; }
+

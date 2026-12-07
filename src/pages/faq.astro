@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';import PageHeading from '../components/PageHeading.astro';
+const faqs=[
+['小助手免费吗？','小助手免费开源。客户端 AI 使用自己的 DeepSeek 密钥，模型和联网用量由服务商按规则计费。'],
+['支持哪些系统？','Windows 10 / 11 64 位。浏览器云游戏尚未适配。'],
+['从哪里下载？','官网下载按钮直接打开 GitHub Releases 的对应文件。安装包不经过本站服务器。'],
+['安装版和便携版怎么选？','首次使用推荐安装版，已包含 Python 环境。便携版完整解压后运行 RemielleAssistant.exe。'],
+['生成式 UI 和长期记忆已经发布了吗？','尚未进入 0.32.0 正式安装包，目前属于开发源码候选。0.32.0 已包含可点选讲解图。'],
+['不用 AI 可以运行任务吗？','可以。自动化和米游社档案不要求填写模型密钥，只有 AI 对话使用模型服务。'],
+['电脑休眠后，定时任务还会运行吗？','不会。计划依赖电脑与小助手保持运行，休眠、关闭或错过的时段不会补跑。'],
+['使用会有账号风险吗？','自动化工具可能与游戏服务条款冲突，无法保证账号绝对安全。请自行了解规则并决定是否使用。'],
+['下载后怎么核对文件？','在下载页查看 SHA-256，使用 PowerShell 的 Get-FileHash 或发行页提供的验证脚本核对。完整性校验不等于代码签名。']
+];
+---
+<SiteLayout title="常见问题"><div class="container"><PageHeading title="你可能想知道。"/><section class="content-section faq-list">{faqs.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}<p style="margin-top:32px">还有问题？<a href="/docs/troubleshooting/">查看排查指南</a>，或在 <a href="https://github.com/ManSui5201314Love/RemielleAssistant/issues" target="_blank" rel="noreferrer">GitHub 反馈</a>。</p></section></div></SiteLayout>
+

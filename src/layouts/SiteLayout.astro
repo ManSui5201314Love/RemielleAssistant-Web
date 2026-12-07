@@ -1,0 +1,85 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { Menu, Sun, Moon, Code2, Download } from 'lucide-react';
+import appIcon from '../assets/app-icon.png';
+import socialImage from '../assets/remielle-light.png';
+import { site,navigation } from '../data/site';
+import release from '../data/release.json';
+import '../styles/global.css';
+interface Props { title?:string;description?:string;fixedTheme?:'dark'|'light'; }
+const {title,fixedTheme,description='蕾米埃尔小助手，面向 Windows 的开源绝区零 AI 游戏助手。自然语言对话、真实账号感知、日常自动化与桌面陪伴。'}=Astro.props;
+const isHome=Astro.url.pathname==='/';
+const homeSections:Record<string,string>={'/features/':'capabilities','/ai/':'native-ai'};
+const primaryNavigation=navigation.map(item=>({...item,section:isHome?homeSections[item.href]:undefined,href:isHome&&homeSections[item.href]?'#'+homeSections[item.href]:item.href}));
+const installer=release.assets.find(asset=>asset.kind==='installer')!;
+const pageTitle=title?title+' · 蕾米埃尔小助手':'蕾米埃尔小助手 · 把日常交给我，留些时间给喜欢的事。';
+const canonical=new URL(Astro.url.pathname,site.domain);
+const social=await getImage({src:socialImage,width:1200,format:'webp'});
+---
+<!doctype html>
+<html lang="zh-CN" data-fixed-theme={fixedTheme}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#7052a3" />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" /><meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content={pageTitle} /><meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} /><meta property="og:image" content={new URL(social.src,site.domain)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>{pageTitle}</title>
+  <script is:inline>
+    try { const t=localStorage.getItem('remielle-theme'); document.documentElement.dataset.theme=document.documentElement.dataset.fixedTheme||(t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); } catch { document.documentElement.dataset.theme=document.documentElement.dataset.fixedTheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); }
+  </script>
+</head>
+<body class={isHome?'page-home':undefined}>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="/" aria-label="蕾米埃尔小助手首页"><Image src={appIcon} width={36} height={36} format="webp" alt="" /><span>蕾米埃尔<span class="brand-sub">小助手</span></span></a>
+      <nav class="desktop-nav" aria-label="主导航">
+        {primaryNavigation.map(item=><a class:list={[{'active':Astro.url.pathname===item.href}]} href={item.href} data-section-link={item.section} aria-current={Astro.url.pathname===item.href?'page':undefined}>{item.label}</a>)}
+      </nav>
+      <div class="header-actions">
+        <a class="icon-button github-header" href={site.github} target="_blank" rel="noreferrer" aria-label="GitHub 开源仓库（新窗口）"><Code2 size={19}/></a>
+        {!fixedTheme && <button class="icon-button theme-toggle" aria-label="切换深浅主题"><Sun className="theme-dark" size={19}/><Moon className="theme-light" size={19}/></button>}
+        <a class="button small primary header-download" href={installer.url}><Download size={16}/>免费下载</a>
+        <button class="icon-button menu-toggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-nav"><Menu size={22}/></button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="移动导航" hidden>
+      {[...primaryNavigation,{label:'下载中心',href:'/download/',section:undefined},{label:'开源社区',href:'/community/',section:undefined}].map(item=><a href={item.href} data-section-link={item.section}>{item.label}</a>)}
+    </nav>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a class="brand" href="/"><Image src={appIcon} width={34} height={34} format="webp" alt="" />蕾米埃尔小助手</a><p>不止于自动化，<br/>更懂你的 AI 游戏伙伴。</p><span class="footer-english">Remielle Assistant</span></div>
+      <div><h2>探索</h2><a href="/features/">产品功能</a><a href="/ai/">AI 伙伴</a><a href="/games/">游戏支持</a><a href="/roadmap/">开发路线图</a></div>
+      <div><h2>开始使用</h2><a href="/download/">下载中心</a><a href="/docs/">使用文档</a><a href="/changelog/">更新日志</a><a href="/faq/">常见问题</a></div>
+      <div><h2>一起成长</h2><a href="/community/">开源社区</a><a href={site.github+'/issues'} target="_blank" rel="noreferrer">反馈问题</a><a href="/legal/">声明与致谢</a><a href="/privacy/">隐私说明</a></div>
+    </div>
+    <div class="container footer-bottom"><p>© {new Date().getFullYear()} Remielle Assistant · GPL-3.0</p><p>非米哈游官方项目。角色与游戏素材权利归原权利人所有。</p>{site.icpNumber && <a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">{site.icpNumber}</a>}{site.policeNumber && site.policeRecordUrl && <a href={site.policeRecordUrl} target="_blank" rel="noreferrer">{site.policeNumber}</a>}</div>
+  </footer>
+  <script>
+    const themeButtons=document.querySelectorAll<HTMLButtonElement>('.theme-toggle');
+    const media=matchMedia('(prefers-color-scheme: dark)');
+    const labelTheme=()=>themeButtons.forEach(b=>b.setAttribute('aria-label',document.documentElement.dataset.theme==='dark'?'切换为浅色主题':'切换为深色主题'));
+    labelTheme();
+    themeButtons.forEach(button=>button.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('remielle-theme',next);}catch{}labelTheme();}));
+    media.addEventListener('change',()=>{let saved=false;try{saved=!!localStorage.getItem('remielle-theme');}catch{}if(!saved&&!document.documentElement.dataset.fixedTheme){document.documentElement.dataset.theme=media.matches?'dark':'light';labelTheme();}});
+    const menu=document.querySelector<HTMLButtonElement>('.menu-toggle');
+    const nav=document.querySelector<HTMLElement>('#mobile-nav');
+    const closeMenu=()=>{if(nav&&menu){nav.hidden=true;menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','打开导航菜单');}};
+    const wideNavigation=matchMedia('(min-width: 821px)');
+    wideNavigation.addEventListener('change',event=>{if(event.matches)closeMenu();});
+    menu?.addEventListener('click',()=>{if(nav){nav.hidden=!nav.hidden;menu.setAttribute('aria-expanded',String(!nav.hidden));menu.setAttribute('aria-label',nav.hidden?'打开导航菜单':'关闭导航菜单');}});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav&&!nav.hidden){closeMenu();menu?.focus();}});
+    nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+  </script>
+</body>
+</html>
+

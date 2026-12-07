@@ -1,0 +1,6 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';import PageHeading from '../components/PageHeading.astro';import release from '../data/release.json';import {site} from '../data/site';
+const date=new Date(release.publishedAt).toLocaleDateString('zh-CN',{timeZone:'Asia/Shanghai'});
+---
+<SiteLayout title="更新日志"><div class="container"><PageHeading title="每一次见面，都更进一步。"/><section class="content-section prose"><div class="release-header"><h2>v{release.version}</h2><span class="inline-badge">当前正式版</span><time datetime={release.publishedAt}>{date}</time></div><div class="release-notes">{release.notes.split('\n\n').filter(Boolean).map(p=><p>{p}</p>)}</div><p><a href={release.url} target="_blank" rel="noreferrer">查看 GitHub 原始发行说明</a> · <a href={site.github+'/releases'} target="_blank" rel="noreferrer">历史版本</a></p></section></div></SiteLayout>
+

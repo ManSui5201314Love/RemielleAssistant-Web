@@ -1,0 +1,10 @@
+---
+import { Download } from 'lucide-react';
+import release from '../data/release.json';
+const installer=release.assets.find(a=>a.kind==='installer')!;
+---
+<section class="download-callout container">
+  <div><h2>喜欢的事，值得多一点时间。</h2></div>
+  <div class="callout-actions"><a class="button primary" href={installer.url}><Download size={18}/>下载 Windows 版</a><a class="text-link" href="/download/">其他下载与校验</a></div>
+</section>
+

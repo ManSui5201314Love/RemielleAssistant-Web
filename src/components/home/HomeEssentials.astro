@@ -1,0 +1,22 @@
+---
+import release from '../../data/release.json';import {site} from '../../data/site';import {faqs} from './content';
+const installer=release.assets.find(a=>a.kind==='installer')!;const portable=release.assets.find(a=>a.kind==='portable')!;
+---
+<section class="home-section start-section" id="start"><div class="container">
+  <div class="dense-heading" data-reveal><div><p class="section-label">开始使用</p><h2>装好，设好，开始。</h2></div><a class="text-link" href="/docs/getting-started/">完整使用教程</a></div>
+  <ol class="start-steps"><li data-reveal><span>1</span><div><h3>下载安装</h3><p>安装版按向导操作；便携版完整解压后，打开 RemielleAssistant.exe。</p></div></li><li data-reveal><span>2</span><div><h3>配置游戏</h3><p>设置路径、区服与控制方式，检查资源，启用需要的任务。</p></div></li><li data-reveal><span>3</span><div><h3>安排日常</h3><p>从总览开始运行，或建立定时计划。想聊天时，再连接自己的模型。</p></div></li></ol>
+</div></section>
+<section class="home-section home-download" id="download"><div class="container">
+  <div class="dense-heading" data-reveal><div><p class="section-label">免费 · 开源 · Windows</p><h2>现在，和蕾米埃尔见面。</h2></div><a class="text-link" href="/changelog/">v{release.version} 更新内容</a></div>
+  <div class="home-download-options">
+    <article data-reveal><div class="download-option-title"><h3>Windows 安装版</h3><span>首次使用推荐</span></div><p>包含 Python 运行环境，跟随安装向导完成。</p><div class="download-option-action"><a class="button primary" href={installer.url}>下载安装版</a><span>{(installer.size/1024/1024).toFixed(1)} MiB · x64</span></div></article>
+    <article data-reveal><div class="download-option-title"><h3>Windows 便携版</h3><span>完整解压后运行</span></div><p>放在独立目录，自由管理你的安装位置。</p><div class="download-option-action"><a class="button" href={portable.url}>下载便携版</a><span>{(portable.size/1024/1024).toFixed(1)} MiB · x64</span></div></article>
+  </div>
+  <div class="download-subline"><p>直接从 GitHub 下载。</p><a href="/download/">SHA-256 校验与其他版本</a><a href={release.url} target="_blank" rel="noreferrer">GitHub Releases</a></div>
+</div></section>
+<section class="home-section home-faq" id="questions"><div class="container faq-two-columns">
+  <div data-reveal><p class="section-label">常见问题</p><h2>下载前，<br/>你可能想知道。</h2><a class="text-link" href="/faq/">查看全部问题</a></div>
+  <div>{faqs.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div>
+</div></section>
+<section class="community-line"><div class="container"><div><h2>一起，让她更好。</h2><p>源码、问题反馈与开发进展，持续公开。</p></div><div><a class="text-link" href={site.github} target="_blank" rel="noreferrer">GitHub</a><a class="text-link" href={site.github+'/issues'} target="_blank" rel="noreferrer">问题反馈</a><a class="text-link" href="/roadmap/">开发路线图</a></div></div></section>
+

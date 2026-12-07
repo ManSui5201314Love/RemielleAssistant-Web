@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, rm, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { Store, iso } from '../ops/server/store.mjs';
+import { buildConfig } from '../ops/server/config.mjs';
+import { sha256 } from '../ops/server/crypto.mjs';
+const execute = promisify(execFile), manage = fileURLToPath(new URL('../ops/server/manage.mjs', import.meta.url));
+
+test('CLI restore publishes only verified data with old sessions, keys and backup catalog revoked', async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'remielle-cli-')), key = Buffer.alloc(32, 26), sourceDir = join(directory, 'source'), targetDir = join(directory, 'target'), badDir = join(directory, 'bad');
+  await mkdir(sourceDir); await mkdir(targetDir); await mkdir(badDir);
+  const source = new Store(buildConfig({ OPS_DATA_DIR: sourceDir }), key); let target;
+  t.after(async () => { target?.close(); source.close(); await rm(directory, { recursive: true, force: true }); });
+  source.db.prepare("INSERT INTO users(id,username,username_norm,password_hash,role,created_at) VALUES('owner','owner','owner','test-only-inaccessible-hash','owner',?)").run(iso());
+  source.db.prepare("INSERT INTO sessions(id,token_hash,user_id,csrf,ip_hash,ip_cipher,ua_hash,ua_cipher,created_at,last_seen,expires_at,restricted) VALUES('old-session',?,'owner','old-csrf',?,?,?,?,?,?,?,0)").run(sha256('old-session'), source.hash('127.0.0.1'), source.enc('127.0.0.1', 'session-ip'), source.hash('ua'), source.enc('ua', 'session-ua'), iso(), iso(), iso(Date.now() + 3600000));
+  source.db.prepare("INSERT INTO api_keys(id,name,prefix,token_hash,scopes,cidrs_cipher,created_at,expires_at,created_by) VALUES('old-key','old key','prefix',?,'[\"metrics:read\"]',?,?,?,'owner')").run(sha256('old-key'), source.enc([], 'key-cidrs'), iso(), iso(Date.now() + 3600000));
+  source.audit('test.seeded_fixture', 'owner');
+  const backup = await source.createBackup('owner'), path = join(sourceDir, 'backups', `${backup.id}.ra-backup`);
+  const env = dataDir => ({ ...process.env, OPS_MODE: 'local', OPS_ORIGIN: 'http://127.0.0.1:8080', OPS_DATA_DIR: dataDir, OPS_MASTER_KEY: key.toString('base64'), OPS_MASTER_KEY_FILE: '' });
+  await execute(process.execPath, [manage, 'restore', path], { env: env(targetDir) });
+  assert.equal(existsSync(join(targetDir, '.restore-in-progress')), false);
+  target = new Store(buildConfig({ OPS_DATA_DIR: targetDir }), key);
+  assert.equal(target.integrity.ok, true);
+  for (const table of ['sessions', 'api_keys', 'challenges', 'backups']) assert.equal(target.db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get().n, 0, table);
+  const bytes = await readFile(path); bytes[bytes.length - 20] ^= 1; const corrupt = join(directory, 'corrupt.ra-backup'); await writeFile(corrupt, bytes);
+  await assert.rejects(execute(process.execPath, [manage, 'restore', corrupt], { env: env(badDir) }));
+  assert.equal(existsSync(join(badDir, '.restore-in-progress')), true);
+  assert.equal(existsSync(join(badDir, 'ops.sqlite')), false);
+  assert.equal(existsSync(join(badDir, 'writer.lock')), false);
+});

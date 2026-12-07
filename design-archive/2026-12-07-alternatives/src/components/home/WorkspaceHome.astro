@@ -1,0 +1,19 @@
+---
+import {Image} from 'astro:assets';import {MessageCircle,ListChecks,CalendarClock,Heart,BookOpen,Download,Code2} from 'lucide-react';import ThemedImage from '../ThemedImage.astro';import CapabilityGrid from './CapabilityGrid.astro';import HomeEssentials from './HomeEssentials.astro';
+import icon from '../../assets/app-icon.png';import chat from '../../assets/remielle-chat-redesign-light.png';import chatDark from '../../assets/remielle-chat-redesign-dark.png';import tasks from '../../assets/remielle-tasks.png';import schedule from '../../assets/remielle-schedule-light.png';import pet from '../../assets/remielle-pet-chat-light.png';import petDark from '../../assets/remielle-pet-chat-dark.png';import release from '../../data/release.json';import {site} from '../../data/site';
+const installer=release.assets.find(a=>a.kind==='installer')!;
+const views=[
+ {id:'tasks',icon:ListChecks,label:'任务与运行',title:'常做的事，放在顺手的位置。',description:'启用需要的功能，调整顺序与配置，再从总览开始。',facts:['日常、每周与现有战斗辅助','各账号配置与记录独立','准备、运行、停止与收尾状态清晰'],light:tasks,href:'/docs/automation/'},
+ {id:'chat',icon:MessageCircle,label:'AI 伙伴',title:'聊游戏，也聊今天的安排。',description:'流式对话、联网来源与可点选讲解图。任务操作按授权执行。',facts:['会话历史按账号保存','可展开的检索来源','主窗口和独立小窗共享设置'],light:chat,dark:chatDark,href:'/docs/ai/'},
+ {id:'schedule',icon:CalendarClock,label:'定时计划',title:'时间由你定，日常有安排。',description:'每天、每周或一次性计划，选择账号、任务和执行时间。',facts:['忙碌时排队或跳过','同一计划避免重复堆积','电脑和小助手需保持运行'],light:schedule,href:'/docs/automation/#定时计划'},
+ {id:'pet',icon:Heart,label:'桌面陪伴',title:'缩小一点，离你近一点。',description:'桌宠、独立对话小窗和托盘，把陪伴留在桌面。',facts:['独立小窗共享当前会话','主窗口最小化后收进托盘','关闭小窗只收起视图'],light:pet,dark:petDark,href:'/features/'}
+];
+---
+<div class="home-layout workspace-layout">
+<section class="workspace-shell" data-workspace><aside class="workspace-sidebar"><div class="workspace-app"><Image src={icon} width={68} height={68} format="webp" alt=""/><h1>蕾米埃尔<br/>小助手</h1><p>v{release.version} · Windows</p></div><p class="workspace-nav-label">认识小助手</p><div class="workspace-nav" role="group" aria-label="产品功能界面">{views.map((v,i)=><button type="button" data-workspace-view={v.id} aria-pressed={i===0} aria-controls={'workspace-'+v.id}><v.icon size={18}/>{v.label}</button>)}</div><div class="workspace-links"><a href="/docs/"><BookOpen size={16}/>使用文档</a><a href={site.github} target="_blank" rel="noreferrer"><Code2 size={16}/>开源项目</a></div><a class="button primary workspace-download" href={installer.url}><Download size={17}/>免费下载</a></aside>
+<div class="workspace-main"><header class="workspace-intro" data-enter><p class="section-label">你的开源 AI 游戏伙伴</p><h2>一位伙伴。<br/>一整个游戏日常。</h2><p>点选功能，直接看看她的样子。</p></header>
+<div class="workspace-panels">{views.map((v,i)=><article id={'workspace-'+v.id} data-workspace-panel={v.id} hidden={i!==0}><div class="workspace-panel-title"><div><span>{v.label}</span><h3>{v.title}</h3></div><a class="text-link" href={v.href}>使用指南</a></div><figure class:list={['workspace-photo','product-photo',{'workspace-pet':v.id==='pet'}]}><ThemedImage light={v.light} dark={v.dark} alt={v.label+'原生产品界面'} width={1400} eager={i===0}/><button type="button" class="photo-expand" data-expand>放大界面</button></figure><div class="workspace-panel-description"><p>{v.description}</p><ul>{v.facts.map(f=><li>{f}</li>)}</ul></div></article>)}</div>
+<section class="workspace-more" id="capabilities"><div class="dense-heading"><div><p class="section-label">还能做什么</p><h2>整个日常，连在一起。</h2></div></div><CapabilityGrid compact/></section><div class="workspace-status"><div><strong>当前支持：绝区零</strong><p>生成式 UI 与长期记忆仍在源码阶段；更多游戏适配处于规划中。</p></div><a class="text-link" href="/roadmap/">查看路线图</a></div>
+</div></section><HomeEssentials/>
+</div>
+

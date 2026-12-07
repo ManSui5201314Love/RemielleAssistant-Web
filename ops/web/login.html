@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>运维后台 · RemielleAssistant</title>
+  <link rel="stylesheet" href="/ops/assets/auth.css">
+  <script type="module" src="/ops/assets/auth.mjs"></script>
+</head>
+<body>
+  <main class="auth-layout" id="auth-root">
+    <header class="brand">
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M16 3.5 26 8v7c0 6-4.2 10.9-10 13.5C10.2 25.9 6 21 6 15V8l10-4.5Z"/><path d="m11.5 15.8 3 3 6-6"/></svg>
+      <span>RemielleAssistant</span>
+    </header>
+    <section class="auth-panel" aria-labelledby="auth-title">
+      <h1 id="auth-title">运维后台</h1>
+      <p id="auth-description">正在检查服务状态…</p>
+      <div id="auth-content"></div>
+      <p class="notice" id="auth-notice" role="status" aria-live="polite" hidden></p>
+    </section>
+    <a class="back" href="/">返回官网 <span aria-hidden="true">↗</span></a>
+    <noscript>启用 JavaScript 后可以登录运维后台。</noscript>
+  </main>
+</body>
+</html>

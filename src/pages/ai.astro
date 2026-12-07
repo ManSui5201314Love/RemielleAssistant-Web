@@ -1,0 +1,6 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';import PageHeading from '../components/PageHeading.astro';import ThemedImage from '../components/ThemedImage.astro';import DownloadCallout from '../components/DownloadCallout.astro';
+import chat from '../assets/remielle-chat-redesign-light.png';import chatDark from '../assets/remielle-chat-redesign-dark.png';
+---
+<SiteLayout title="AI 伙伴"><div class="container"><PageHeading title="聊得来，也帮得上。" description="原生对话、联网查阅、游戏档案和任务工具。"/><section class="content-section"><figure class="plain-screenshot"><ThemedImage light={chat} dark={chatDark} alt="蕾米埃尔小助手的原生对话界面"/></figure><div class="feature-columns"><div><h3>自然地聊。</h3><p>流式回答，按账号保存会话，主窗口与桌宠小窗共享历史。</p></div><div><h3>有据可查。</h3><p>联网检索可展开实际来源；游戏档案注明来源与查询范围。</p></div><div><h3>由你决定。</h3><p>任务操作按授权执行，自动同意默认关闭。</p></div></div></section><section class="content-section prose" id="release-status"><h2>正在继续成长。</h2><p>生成式 UI 与长期记忆属于开发源码候选，尚未进入 0.32.0 安装包。</p><p>客户端对话使用你自己的 DeepSeek 密钥，模型与联网用量由服务商计费。</p><p><a href="/docs/ai/">使用指南</a> · <a href="/roadmap/">查看开发进展</a></p></section></div><DownloadCallout/></SiteLayout>
+

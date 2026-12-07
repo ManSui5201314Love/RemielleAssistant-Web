@@ -1,0 +1,11 @@
+---
+import { MessageCircle, Search, ListChecks, CalendarClock, Folder, Heart, Users, Download } from 'lucide-react';
+import {capabilities} from './content';
+const icons={chat:MessageCircle,search:Search,tasks:ListChecks,calendar:CalendarClock,account:Folder,pet:Heart,users:Users,download:Download};
+interface Props {compact?:boolean;}
+const {compact=false}=Astro.props;
+---
+<div class:list={['capability-grid',{compact}]}>
+  {capabilities.map((item,i)=>{const Icon=icons[item.icon as keyof typeof icons];return <a href={item.href} class="capability-item" data-reveal style={'--reveal-delay:'+Math.min(i%4,3)*65+'ms'}><Icon size={22} strokeWidth={1.7}/><h3>{item.title}</h3><p>{item.text}</p></a>})}
+</div>
+

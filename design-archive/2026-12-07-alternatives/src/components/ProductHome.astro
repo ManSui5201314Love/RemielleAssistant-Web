@@ -1,0 +1,17 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PortalHome from './home/PortalHome.astro';import EditorialHome from './home/EditorialHome.astro';import WorkspaceHome from './home/WorkspaceHome.astro';
+import '../styles/home-designs.css';
+interface Props {variant:'one'|'two'|'three';}
+const {variant}=Astro.props;
+---
+<SiteLayout design={variant}>
+  {variant==='one'&&<PortalHome/>}
+  {variant==='two'&&<EditorialHome/>}
+  {variant==='three'&&<WorkspaceHome/>}
+  <dialog class="image-lightbox" id="product-lightbox" aria-label="产品界面大图"><button type="button" aria-label="关闭产品大图">关闭</button><img alt="产品界面大图"/></dialog>
+</SiteLayout>
+<script>
+  import '../scripts/home-motion';
+</script>
+

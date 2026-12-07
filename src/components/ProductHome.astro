@@ -1,0 +1,18 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PortalHome from './home/PortalHome.astro';
+import '../styles/portal.css';
+import '../styles/portal-polish.css';
+---
+<SiteLayout>
+  <PortalHome/>
+  <a class="back-to-top" href="#main" data-back-to-top hidden>回到顶部</a>
+  <dialog class="image-lightbox" id="product-lightbox" aria-label="产品界面大图">
+    <button type="button" aria-label="关闭产品大图">关闭</button>
+    <img alt="产品界面大图"/>
+  </dialog>
+</SiteLayout>
+<script>
+  import '../scripts/portal';
+</script>
+

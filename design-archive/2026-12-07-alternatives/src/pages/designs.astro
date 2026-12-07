@@ -1,0 +1,15 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';import PageHeading from '../components/PageHeading.astro';
+const designs=[
+ {href:'/',image:'/design-previews/portal.png',title:'产品门户',text:'双栏首屏、完整功能网格，集中了解产品。'},
+ {href:'/v2/',image:'/design-previews/editorial.png',title:'发布会叙事',text:'全幅视觉、滚动联动界面，按章节探索。'},
+ {href:'/v3/',image:'/design-previews/workspace.png',title:'应用工作台',text:'侧栏导航、可切换功能面板，直接看界面。'}
+];
+---
+<SiteLayout title="三种设计"><div class="container"><PageHeading title="三种结构，三种浏览方式。" description="同一套产品内容，分别设计布局与动态。"/><section class="design-grid">{designs.map(d=><article class="design-option"><a href={d.href}><img class="design-preview-img" src={d.image} width="1440" height="1000" alt={d.title+'页面预览'}/><h2>{d.title}</h2><p>{d.text}</p><span class="text-link">打开完整页面</span></a></article>)}</section></div></SiteLayout>
+<style>
+.design-preview-img{width:100%;height:auto;aspect-ratio:1.44;object-fit:cover;object-position:top;border:1px solid var(--border);transition:transform .45s cubic-bezier(.2,.75,.25,1),box-shadow .45s;}
+.design-option>a:hover .design-preview-img{transform:translateY(-5px);box-shadow:0 15px 45px #00000013;}
+@media(prefers-reduced-motion:reduce){.design-option>a:hover .design-preview-img{transform:none;box-shadow:none;}}
+</style>
+

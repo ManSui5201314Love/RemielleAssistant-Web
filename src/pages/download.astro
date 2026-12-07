@@ -1,0 +1,22 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';import PageHeading from '../components/PageHeading.astro';import {Download,Package,Monitor,ShieldCheck} from 'lucide-react';import release from '../data/release.json';import {site} from '../data/site';
+const packages=[{kind:'installer',title:'Windows 安装版',description:'推荐首次使用。自有安装向导包含 Python 运行环境，按步骤选择目录即可安装。',label:'下载安装版'},{kind:'portable',title:'Windows 便携版',description:'解压即用。完整解压到独立目录后，运行 RemielleAssistant.exe。',label:'下载便携版'}];
+const published=new Date(release.publishedAt).toLocaleDateString('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'long',day:'numeric'});
+---
+<SiteLayout title="下载中心">
+  <div class="container">
+    <PageHeading eyebrow="和蕾米埃尔见面" title="准备好，把日常交给她。"
+      description={'当前正式版 v'+release.version+' · 发布于 '+published+'。选择适合你的 Windows 版本，开始这段陪伴。'}/>
+    <section class="content-section">
+      <div class="download-grid">{packages.map(p=>{const asset=release.assets.find(a=>a.kind===p.kind)!;return <article class:list={['download-card',{recommended:p.kind==='installer'}]}>{p.kind==='installer'?<span class="inline-badge">推荐下载</span>:<span class="inline-badge">无需安装</span>}<h2>{p.title}</h2><p>{p.description}</p><a class="button primary" href={asset.url}><Download size={18}/>{p.label}</a><p class="file-meta">{asset.name}<br/>{(asset.size/1024/1024).toFixed(1)} MiB · Windows x64 · 直接从 GitHub 下载</p><div class="checksum"><code><strong>SHA-256</strong><br/>{asset.sha256}</code><button type="button" data-copy={asset.sha256} aria-label={'复制'+p.title+'的 SHA-256'}>复制</button></div></article>})}</div>
+      <div class="download-links">{release.assets.filter(a=>a.kind==='checksums'||a.kind==='verification').map(a=><a class="text-link" href={a.url}>{a.kind==='checksums'?'下载 SHA-256 校验清单':'下载独立验证脚本'}</a>)}<a class="text-link" href={release.url} target="_blank" rel="noreferrer">在 GitHub 查看本版</a><a class="text-link" href={site.github+'/releases'} target="_blank" rel="noreferrer">历史版本</a></div>
+      <div class="info-note"><strong>下载直达 GitHub</strong><p>官网不保存或中转安装包。若 GitHub 暂时无法连接，请稍后重试或前往 GitHub 发行页。安装包当前未签名，SHA-256 用于核对完整性，不等于代码签名。</p></div>
+      <div class="requirements"><div><h3><Monitor size={17}/> 系统</h3><p>Windows 10 / 11 · 64 位<br/>浏览器云游戏尚未适配</p></div><div><h3><Package size={17}/> 安装</h3><p>建议使用独立空目录<br/>安装版已含 Python 运行环境</p></div><div><h3><ShieldCheck size={17}/> 使用前</h3><p>完成游戏路径与资源配置<br/>阅读使用说明与账号风险提示</p></div></div>
+    </section>
+    <section class="content-section prose"><h2>第一次使用，从这里开始。</h2><ol><li>在 GitHub 下载上方安装版或便携包，按需核对 SHA-256。</li><li>打开小助手，在设置中配置游戏路径、区服和控制方式，检查需要的识别资源。</li><li>进入任务页启用想使用的功能，再回到总览开始。需要 AI 对话时，另行配置自己的模型密钥。</li></ol><p><a href="/docs/getting-started/">查看完整安装指南</a> · <a href="/faq/">遇到问题</a> · <a href="/changelog/">这次更新了什么</a></p><div class="info-note">生成式 UI 与长期记忆尚未进入 v0.32.0 正式安装包。<a href="/roadmap/">查看交付状态与路线图</a>。</div></section>
+  </div>
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{const text=button.dataset.copy;if(!text)return;try{await navigator.clipboard.writeText(text);button.textContent='已复制';button.setAttribute('aria-label','校验值已复制');}catch{button.textContent='请手动选取';}setTimeout(()=>{button.textContent='复制';},2500);}));
+  </script>
+</SiteLayout>
+

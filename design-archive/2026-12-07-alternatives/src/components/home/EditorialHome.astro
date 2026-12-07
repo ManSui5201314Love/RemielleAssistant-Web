@@ -1,0 +1,17 @@
+---
+import ThemedImage from '../ThemedImage.astro';import HomeEssentials from './HomeEssentials.astro';import CapabilityGrid from './CapabilityGrid.astro';
+import art from '../../assets/hero-light.jpg';import artDark from '../../assets/hero-dark.jpg';import chat from '../../assets/remielle-chat-redesign-light.png';import chatDark from '../../assets/remielle-chat-redesign-dark.png';import tasks from '../../assets/remielle-tasks.png';import pet from '../../assets/remielle-pet-chat-light.png';import petDark from '../../assets/remielle-pet-chat-dark.png';import release from '../../data/release.json';
+const installer=release.assets.find(a=>a.kind==='installer')!;
+---
+<div class="home-layout editorial-layout">
+<section class="editorial-hero" data-cinematic><div class="container editorial-title-row"><div><p class="section-label" data-enter>蕾米埃尔小助手</p><h1 data-enter>你的日常，<br/><em>另一种可能。</em></h1></div><div class="editorial-hero-aside" data-enter><p>不止于自动化。<br/>更懂你的 AI 游戏伙伴。</p><div><a class="button primary" href={installer.url}>免费下载</a><a class="text-link" href="#story">探索功能</a></div><span>Windows 10 / 11 · v{release.version}</span></div></div><figure class="editorial-panorama"><ThemedImage light={art} dark={artDark} alt="蕾米埃尔官方角色视觉" width={1700} eager/></figure><div class="editorial-index container"><a href="#story">对话与执行</a><a href="#all-features">全部功能</a><a href="#start">快速上手</a><a href="#download">下载</a></div></section>
+<section class="story-flow container" id="story" data-story-flow><div class="story-reading">
+  <article class="story-chapter is-current" data-story-chapter="0"><p class="section-label">原生 AI 对话</p><h2>先听懂你，<br/>再一起想。</h2><p>流式回答、联网来源与游戏档案，放在同一段对话里。需要操作时，按你的授权调用任务工具。</p><div class="story-keywords"><span>历史会话</span><span>联网查阅</span><span>工具授权</span></div><button type="button" class="text-link" data-story-pick="0">查看对话界面</button></article>
+  <article class="story-chapter" data-story-chapter="1"><p class="section-label">日常自动化</p><h2>重复的事，<br/>安排明白。</h2><p>选择日常、每周与现有战斗辅助任务，调整顺序和设置。运行状态与失败原因，留在记录里。</p><div class="story-keywords"><span>任务顺序</span><span>多账号配置</span><span>定时计划</span></div><button type="button" class="text-link" data-story-pick="1">查看任务界面</button></article>
+  <article class="story-chapter" data-story-chapter="2"><p class="section-label">桌面陪伴</p><h2>不必打开<br/>一整个窗口。</h2><p>请她来到桌面，随时打开独立对话小窗。主窗口收进托盘，当前账号、历史与设置依然相连。</p><div class="story-keywords"><span>桌宠</span><span>独立小窗</span><span>共享会话</span></div><button type="button" class="text-link" data-story-pick="2">查看对话小窗</button></article>
+</div><div class="story-sticky"><div class="story-stack"><figure class="story-shot is-active" data-story-shot="0"><ThemedImage light={chat} dark={chatDark} alt="原生 AI 对话界面" width={1500}/></figure><figure class="story-shot" data-story-shot="1"><ThemedImage light={tasks} alt="任务设置界面" width={1500}/></figure><figure class="story-shot story-pet" data-story-shot="2"><ThemedImage light={pet} dark={petDark} alt="桌宠对话小窗" width={650}/></figure></div><div class="story-meter"><span></span></div><p class="story-caption">原生客户端界面</p></div></section>
+<section class="home-section editorial-catalog" id="all-features"><div class="container"><div class="dense-heading" data-reveal><div><p class="section-label">把日常连起来</p><h2>小助手。大有用处。</h2></div><a class="text-link" href="/features/">深入了解</a></div><CapabilityGrid compact/></div></section>
+<div class="editorial-source-note container"><p>生成式 UI 与长期记忆仍为开发源码候选，尚未进入正式安装包。</p><a class="text-link" href="/roadmap/">开发路线图</a></div>
+<HomeEssentials/>
+</div>
+

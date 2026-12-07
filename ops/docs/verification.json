@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-07",
+  "scope": "本地工程与本地 HTTP 服务；不包含腾讯云生产环境",
+  "automatedTests": { "command": "npm test", "passed": 27, "failed": 0 },
+  "astroCheck": { "command": "npm run check", "errors": 0, "warnings": 0, "hints": 0 },
+  "staticBuild": { "command": "npm run build", "pages": 19, "status": "passed", "existingStarlightWarnings": ["empty i18n collection", "missing docs 404 entry"] },
+  "siteResources": { "command": "npm run verify:site", "pages": 19, "status": "passed" },
+  "dependencies": { "command": "npm audit --omit=dev --audit-level=high", "knownVulnerabilities": 0 },
+  "browser": {
+    "engine": "Microsoft Edge / Playwright",
+    "flowsPassed": 17,
+    "adminPages": 11,
+    "viewportWidths": [1440, 1024, 768, 390],
+    "pageErrors": 0,
+    "adminCspViolations": 0,
+    "verified": ["本机初始化", "TOTP 绑定与会话轮换", "恢复码交接", "官网免登录", "GitHub 直接下载链接与点击记录", "封禁二次认证", "全部页面真实接口", "加密备份生成与下载", "退出后立即拒绝", "减少动态偏好"],
+    "publicDocsSearch": { "results": 5, "pageErrors": 0, "cspViolations": 0, "failedResources": 0 }
+  },
+  "securityReview": { "independent": true, "specVerdict": "passed within reviewed local scope", "qualityVerdict": "passed within reviewed local scope", "unresolvedImportantFindings": 0 },
+  "deploymentTemplates": { "powerShellSyntax": "passed", "iisXmlParse": "passed", "appliedToHost": false },
+  "notConfigured": ["生产 IP 数据源及授权", "腾讯云安全组与边缘防火墙", "目标服务器 IIS / TLS / 服务托管 / 数据目录 ACL", "DNS 与备案"],
+  "runtime": { "origin": "http://127.0.0.1:8080", "managementPath": "/ops/login", "seededAdministrator": false, "publicLoginRequired": false, "cloudCaptcha": false, "productionUnknownGeography": "deny" }
+}
